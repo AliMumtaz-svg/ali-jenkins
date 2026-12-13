@@ -3,243 +3,852 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Graphic Designer Portfolio — Ali Mumtaz</title>
+  <title>Ali Mumtaz — 3-Page Animated Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-outer: #261203;
-      --bg-card: #221002;
-      --accent: #b86614;
-      --accent-bright: #c9731b;
-      --border: #e5ded5;
-      --text-white: #f7f4ef;
-      --text-dark: #1b0e05;
+      --bg-obsidian: #0d0804;
+      --bg-card: #190e07;
+      --bg-card-elevated: #24140a;
+      --amber-primary: #d97706;
+      --amber-bright: #f59e0b;
+      --amber-soft: #fbbf24;
+      --text-main: #faf5ef;
+      --text-muted: #b8a694;
+      --border-warm: rgba(245, 158, 11, 0.22);
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
 
     body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      margin: 0;
       min-height: 100vh;
-      background: var(--bg-outer);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
       overflow-x: hidden;
     }
 
-    /* Widescreen 16:9 composition matching the reference layout */
-    .hero-banner {
-      position: relative;
-      width: 100%;
-      max-width: 1120px;
-      aspect-ratio: 16 / 9;
-      background: radial-gradient(circle at 28% 45%, #341905 0%, var(--bg-card) 72%);
-      overflow: hidden;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    .font-mono-code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     }
 
-    /* Thin white inner frame */
-    .inner-frame {
-      position: absolute;
-      inset: 5.5% 4.5%;
-      border: 1.5px solid rgba(247, 244, 239, 0.72);
+    /* Warm ambient background glows */
+    .ambient-glow-top {
+      position: fixed;
+      top: -160px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 780px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.16) 0%, rgba(180, 83, 9, 0.05) 45%, transparent 72%);
       pointer-events: none;
-      z-index: 2;
+      z-index: 0;
     }
 
-    /* Left stacked year block */
-    .year-box {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 10.5%;
-      height: 29.5%;
-      background: var(--accent);
-      z-index: 4;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      color: var(--text-white);
-      font-weight: 400;
-      font-size: clamp(1.2rem, 3.2vw, 2.55rem);
-      line-height: 1.05;
-      letter-spacing: 0.5px;
-    }
-
-    /* Left / center text stack */
-    .content-left {
-      position: relative;
-      z-index: 3;
-      width: 66%;
-      height: 100%;
-      padding: 12.5% 2% 6% 8.5%;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-    }
-
-    .script-role {
-      font-family: "Brush Script MT", "Segoe Script", "Snell Roundhand", "Pacifico", cursive;
-      font-size: clamp(1.6rem, 4.4vw, 3.55rem);
-      font-weight: 400;
-      color: var(--text-white);
-      line-height: 1;
-      transform: rotate(-4deg) translateY(18%);
-      margin-left: 7%;
-      z-index: 3;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-    }
-
-    .outline-title {
-      font-family: "Impact", "Arial Narrow", "Oswald", sans-serif;
-      font-size: clamp(2.4rem, 7.6vw, 5.9rem);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      line-height: 0.95;
-      color: transparent;
-      -webkit-text-stroke: 2.2px var(--accent-bright);
-      user-select: none;
-    }
-
-    .nameplate {
-      margin-top: 18px;
-      background: var(--accent);
-      padding: 10px 26px 12px 18px;
-      width: fit-content;
-      max-width: 92%;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-    }
-
-    .presented-by {
-      font-size: clamp(0.75rem, 1.45vw, 1.15rem);
-      font-weight: 500;
-      color: var(--text-white);
-      line-height: 1.2;
-      margin-bottom: 2px;
-    }
-
-    .presenter-name {
-      font-size: clamp(0.95rem, 2.05vw, 1.6rem);
-      font-weight: 700;
-      color: var(--text-dark);
-      line-height: 1.2;
-    }
-
-    .bio-copy {
-      margin-top: 18px;
-      max-width: 500px;
-      font-size: clamp(0.68rem, 1.18vw, 0.93rem);
-      line-height: 1.45;
-      color: rgba(247, 244, 239, 0.88);
-      text-align: center;
-      margin-left: 3%;
-    }
-
-    /* Right side portrait */
-    .portrait-wrap {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 39%;
-      height: 92%;
-      z-index: 3;
-      display: flex;
-      align-items: flex-end;
-      justify-content: flex-end;
+    .ambient-glow-bottom {
+      position: fixed;
+      bottom: -140px;
+      right: -80px;
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(217, 119, 6, 0.12) 0%, transparent 70%);
       pointer-events: none;
+      z-index: 0;
     }
 
-    .portrait-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      filter: contrast(1.06) brightness(0.92);
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.75) 14%, #000 28%);
-      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.75) 14%, #000 28%);
+    /* Smooth page transition */
+    .page-view {
+      display: none;
+      animation: pageFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Fallback silhouette if no image file is provided */
-    .portrait-placeholder {
-      width: 82%;
-      height: 88%;
-      background: linear-gradient(180deg, #1b1b1d 0%, #0d0d0f 100%);
-      border-top-left-radius: 120px;
-      border-top-right-radius: 120px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: rgba(247, 244, 239, 0.45);
-      font-size: 0.85rem;
-      text-align: center;
-      padding: 16px;
+    .page-view.active {
+      display: block;
     }
 
-    @media (max-width: 640px) {
-      .hero-banner {
-        aspect-ratio: auto;
-        min-height: 440px;
-        padding-bottom: 72px;
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
       }
-      .content-left {
-        width: 72%;
-        padding: 36px 12px 24px 28px;
+      to {
+        opacity: 1;
+        transform: translateY(0);
       }
-      .bio-copy {
-        text-align: left;
-        margin-left: 0;
+    }
+
+    /* Custom animated SVG / CSS illustration keyframes */
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px);
       }
-      .year-box {
-        width: 56px;
-        height: 96px;
+      50% {
+        transform: translateY(-9px);
       }
+    }
+
+    @keyframes orbitClockwise {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes orbitCounter {
+      from {
+        transform: rotate(360deg);
+      }
+      to {
+        transform: rotate(0deg);
+      }
+    }
+
+    @keyframes pulseAmber {
+      0%, 100% {
+        opacity: 0.55;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.06);
+      }
+    }
+
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -48;
+      }
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.15; }
+    }
+
+    .anim-float {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    .anim-orbit-cw {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: orbitClockwise 24s linear infinite;
+    }
+
+    .anim-orbit-ccw {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: orbitCounter 18s linear infinite;
+    }
+
+    .anim-pulse-core {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseAmber 3.4s ease-in-out infinite;
+    }
+
+    .anim-dash {
+      stroke-dasharray: 8 8;
+      animation: dashFlow 2.6s linear infinite;
+    }
+
+    .anim-blink {
+      animation: blinkCursor 1.2s infinite;
+    }
+
+    /* Warm card surfaces */
+    .warm-card {
+      background: linear-gradient(165deg, rgba(36, 20, 10, 0.88) 0%, rgba(22, 12, 6, 0.94) 100%);
+      border: 1px solid var(--border-warm);
+      border-radius: 1.25rem;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .warm-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245, 158, 11, 0.48);
+      box-shadow: 0 18px 40px -16px rgba(245, 158, 11, 0.22);
+    }
+
+    .nav-pill {
+      position: relative;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-pill.is-current {
+      color: #0d0804;
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(217, 119, 6, 0.35);
+    }
+
+    .filter-chip.is-active {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: #f59e0b;
+      color: #fcd34d;
     }
   </style>
 </head>
-<body>
-  <main class="hero-banner" aria-label="Graphic Designer Portfolio Hero">
-    <div class="inner-frame"></div>
+<body class="selection:bg-amber-500/30 selection:text-amber-200">
+  <div class="ambient-glow-top" aria-hidden="true"></div>
+  <div class="ambient-glow-bottom" aria-hidden="true"></div>
 
-    <div class="content-left">
-      <div class="script-role">Graphic Designer</div>
-      <h1 class="outline-title">PORTFOLIO</h1>
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-amber-500/20 bg-[#0d0804]/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <button
+        type="button"
+        onclick="navigateTo('home')"
+        class="group flex items-center gap-3 rounded-xl px-2 py-1 text-left focus:outline-none focus:ring-2 focus:ring-amber-400/60"
+        aria-label="Go to Home page"
+      >
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-400/40 bg-amber-500/10 text-sm font-extrabold text-amber-400 transition group-hover:scale-105">
+          AM
+        </span>
+        <div>
+          <span class="block text-sm font-bold tracking-wide text-[#faf5ef]">Ali Mumtaz</span>
+          <span class="block text-[11px] text-[#b8a694]">Visuals &amp; Delivery Systems</span>
+        </div>
+      </button>
 
-      <div class="nameplate">
-        <div class="presented-by">Presented by</div>
-        <div class="presenter-name">Ali Mumtaz</div>
+      <!-- 3-Page Navigation -->
+      <nav aria-label="Primary pages" class="flex items-center gap-1.5 rounded-2xl border border-amber-500/20 bg-[#180d06] p-1">
+        <button
+          type="button"
+          data-nav="home"
+          onclick="navigateTo('home')"
+          class="nav-pill is-current rounded-xl px-3.5 py-2 text-xs sm:text-sm text-[#e7d8c9] hover:text-amber-200"
+        >
+          Home
+        </button>
+        <button
+          type="button"
+          data-nav="work"
+          onclick="navigateTo('work')"
+          class="nav-pill rounded-xl px-3.5 py-2 text-xs sm:text-sm text-[#e7d8c9] hover:text-amber-200"
+        >
+          Work
+        </button>
+        <button
+          type="button"
+          data-nav="contact"
+          onclick="navigateTo('contact')"
+          class="nav-pill rounded-xl px-3.5 py-2 text-xs sm:text-sm text-[#e7d8c9] hover:text-amber-200"
+        >
+          Contact
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+
+    <!-- ========================================================= -->
+    <!-- PAGE 1: HOME                                              -->
+    <!-- ========================================================= -->
+    <section id="page-home" class="page-view active" aria-labelledby="home-heading">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/10 px-3.5 py-1.5 text-xs font-medium text-amber-300">
+            <span class="h-2 w-2 rounded-full bg-amber-400 anim-blink"></span>
+            <span>3-Page Portfolio • Obsidian &amp; Amber Edition</span>
+          </div>
+
+          <h1 id="home-heading" class="text-4xl font-extrabold tracking-tight text-[#faf5ef] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
+            Crafted Visuals Meets
+            <span class="bg-gradient-to-r from-amber-200 via-amber-400 to-orange-500 bg-clip-text text-transparent">
+              Automated Shipping
+            </span>
+          </h1>
+
+          <p class="max-w-xl text-base leading-relaxed text-[#b8a694] sm:text-lg">
+            Welcome to my multi-page showcase. Explore bold editorial framing, interactive project
+            case studies, and direct ways to connect—all wrapped in a warm dark obsidian palette
+            and powered by smooth animated SVG motion.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <button
+              type="button"
+              onclick="navigateTo('work')"
+              class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 px-5 py-3 text-sm font-bold text-[#140a03] shadow-lg shadow-amber-600/25 transition hover:brightness-110 active:scale-[0.99]"
+            >
+              <span>View Work</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <button
+              type="button"
+              onclick="navigateTo('contact')"
+              class="inline-flex items-center gap-2 rounded-xl border border-amber-400/35 bg-[#1c1008] px-5 py-3 text-sm font-semibold text-amber-200 transition hover:border-amber-400/70 hover:bg-[#26160b]"
+            >
+              <span>Get in Touch</span>
+            </button>
+          </div>
+
+          <!-- Quick Page Jump Strip -->
+          <div class="grid grid-cols-3 gap-3 pt-3">
+            <div class="warm-card p-3.5">
+              <div class="text-lg font-bold text-amber-400">03</div>
+              <div class="text-xs text-[#b8a694]">Connected Views</div>
+            </div>
+            <div class="warm-card p-3.5">
+              <div class="text-lg font-bold text-amber-300">60fps</div>
+              <div class="text-xs text-[#b8a694]">SVG &amp; CSS Motion</div>
+            </div>
+            <div class="warm-card p-3.5">
+              <div class="text-lg font-bold text-amber-400">100%</div>
+              <div class="text-xs text-[#b8a694]">Single-File Ready</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Animated Illustration Card -->
+        <div class="lg:col-span-6">
+          <div class="warm-card relative overflow-hidden p-4 sm:p-6">
+            <div class="mb-3 flex items-center justify-between px-1">
+              <div class="flex items-center gap-2">
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-500/80"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-300/60"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-100/40"></span>
+                <span class="ml-2 font-mono-code text-xs text-[#b8a694]">kinetic-emblem.svg</span>
+              </div>
+              <button
+                type="button"
+                id="toggle-motion-btn"
+                onclick="toggleIllustrationMotion()"
+                class="rounded-lg border border-amber-400/30 bg-amber-500/10 px-2.5 py-1 font-mono-code text-[11px] text-amber-300 transition hover:bg-amber-500/20"
+              >
+                Pause Motion
+              </button>
+            </div>
+
+            <!-- Custom Animated SVG Illustration -->
+            <div class="anim-float rounded-2xl border border-amber-500/20 bg-[#120904] p-2">
+              <svg
+                id="animated-hero-svg"
+                viewBox="0 0 540 420"
+                class="h-auto w-full"
+                role="img"
+                aria-label="Animated golden geometric emblem and framed editorial card in warm dark obsidian"
+              >
+                <defs>
+                  <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fde68a" />
+                    <stop offset="50%" stop-color="#f59e0b" />
+                    <stop offset="100%" stop-color="#b45309" />
+                  </linearGradient>
+                  <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+
+                <!-- Background grid lines -->
+                <g stroke="#f59e0b" stroke-opacity="0.08" stroke-width="1">
+                  <line x1="0" y1="70" x2="540" y2="70" />
+                  <line x1="0" y1="140" x2="540" y2="140" />
+                  <line x1="0" y1="210" x2="540" y2="210" />
+                  <line x1="0" y1="280" x2="540" y2="280" />
+                  <line x1="0" y1="350" x2="540" y2="350" />
+                  <line x1="108" y1="0" x2="108" y2="420" />
+                  <line x1="216" y1="0" x2="216" y2="420" />
+                  <line x1="324" y1="0" x2="324" y2="420" />
+                  <line x1="432" y1="0" x2="432" y2="420" />
+                </g>
+
+                <!-- Ambient radial glow behind central emblem -->
+                <circle cx="270" cy="210" r="155" fill="url(#coreGlow)" class="anim-pulse-core" />
+
+                <!-- Outer rotating orbital ring -->
+                <g class="anim-orbit-cw">
+                  <circle
+                    cx="270"
+                    cy="210"
+                    r="138"
+                    fill="none"
+                    stroke="url(#amberGrad)"
+                    stroke-width="1.5"
+                    class="anim-dash"
+                  />
+                  <circle cx="270" cy="72" r="6" fill="#fbbf24" />
+                  <circle cx="408" cy="210" r="4.5" fill="#f59e0b" />
+                  <circle cx="270" cy="348" r="6" fill="#d97706" />
+                  <circle cx="132" cy="210" r="4.5" fill="#fde68a" />
+                </g>
+
+                <!-- Inner counter-rotating geometric frame -->
+                <g class="anim-orbit-ccw">
+                  <rect
+                    x="186"
+                    y="126"
+                    width="168"
+                    height="168"
+                    rx="28"
+                    fill="none"
+                    stroke="#f59e0b"
+                    stroke-opacity="0.45"
+                    stroke-width="1.5"
+                  />
+                  <polygon
+                    points="270,112 378,210 270,308 162,210"
+                    fill="none"
+                    stroke="#fbbf24"
+                    stroke-opacity="0.28"
+                    stroke-width="1.2"
+                  />
+                </g>
+
+                <!-- Central warm poster frame -->
+                <rect
+                  x="198"
+                  y="138"
+                  width="144"
+                  height="144"
+                  rx="20"
+                  fill="#1c0f07"
+                  stroke="url(#amberGrad)"
+                  stroke-width="2.2"
+                />
+
+                <!-- Stylized emblem inside frame -->
+                <path
+                  d="M270 164 L306 244 L288 244 L270 202 L252 244 L234 244 Z"
+                  fill="url(#amberGrad)"
+                />
+                <rect x="248" y="222" width="44" height="7" rx="3.5" fill="#fde68a" />
+
+                <!-- Corner floating badges -->
+                <g transform="translate(46, 54)">
+                  <rect width="124" height="44" rx="10" fill="#211208" stroke="#f59e0b" stroke-opacity="0.4" />
+                  <circle cx="20" cy="22" r="5" fill="#fbbf24" />
+                  <text x="34" y="26" fill="#faf5ef" font-size="12" font-weight="600">BRANDING</text>
+                </g>
+
+                <g transform="translate(370, 322)">
+                  <rect width="124" height="44" rx="10" fill="#211208" stroke="#f59e0b" stroke-opacity="0.4" />
+                  <circle cx="20" cy="22" r="5" fill="#f59e0b" />
+                  <text x="34" y="26" fill="#faf5ef" font-size="12" font-weight="600">CI / CD LIVE</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#b8a694]">
+              <span>Interactive SVG Layer — hover &amp; toggle motion</span>
+              <span class="font-mono-code text-amber-400">2026 • BUILD READY</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 2: WORK                                              -->
+    <!-- ========================================================= -->
+    <section id="page-work" class="page-view" aria-labelledby="work-heading">
+      <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="font-mono-code text-xs uppercase tracking-widest text-amber-400">Page 02 / Selected Work</span>
+          <h2 id="work-heading" class="mt-1 text-3xl font-extrabold tracking-tight text-[#faf5ef] sm:text-4xl">
+            Projects &amp; Case Studies
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm text-[#b8a694] sm:text-base">
+            Filter between visual design systems and automated container pipelines.
+          </p>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+          <button
+            type="button"
+            data-filter="all"
+            onclick="filterWork('all')"
+            class="filter-chip is-active rounded-xl border border-amber-500/25 bg-[#190e07] px-3.5 py-2 text-xs font-semibold text-[#e7d8c9] transition hover:border-amber-400/50"
+          >
+            All Work
+          </button>
+          <button
+            type="button"
+            data-filter="design"
+            onclick="filterWork('design')"
+            class="filter-chip rounded-xl border border-amber-500/25 bg-[#190e07] px-3.5 py-2 text-xs font-semibold text-[#e7d8c9] transition hover:border-amber-400/50"
+          >
+            Visual Design
+          </button>
+          <button
+            type="button"
+            data-filter="devops"
+            onclick="filterWork('devops')"
+            class="filter-chip rounded-xl border border-amber-500/25 bg-[#190e07] px-3.5 py-2 text-xs font-semibold text-[#e7d8c9] transition hover:border-amber-400/50"
+          >
+            DevOps &amp; Docker
+          </button>
+        </div>
       </div>
 
-      <p class="bio-copy">
-        Graphic design is a platform where you can let your imagination run
-        wild. Embrace your unique ideas and use them to create visually
-        stunning and impactful designs.
-      </p>
-    </div>
+      <div id="work-grid" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Card 1 -->
+        <article data-category="design" class="work-item warm-card flex flex-col justify-between p-6">
+          <div>
+            <div class="mb-4 flex items-center justify-between">
+              <span class="rounded-lg bg-amber-500/15 px-2.5 py-1 font-mono-code text-xs text-amber-300">
+                VISUAL DESIGN
+              </span>
+              <span class="font-mono-code text-xs text-[#b8a694]">01</span>
+            </div>
+            <h3 class="text-xl font-bold text-[#faf5ef]">Obsidian &amp; Amber Poster System</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-[#b8a694]">
+              High-contrast editorial hero layout combining script accents, outlined display type,
+              and warm burnt-amber framing for creative portfolios.
+            </p>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-2 border-t border-amber-500/15 pt-4 font-mono-code text-xs text-amber-200/80">
+            <span>HTML5</span>
+            <span>CSS Grid</span>
+            <span>Typography</span>
+          </div>
+        </article>
 
-    <div class="portrait-wrap">
-      <!-- Apni photo ka naam/URL yahan rakhein (maslan portrait.jpg) -->
-      <img
-        src="portrait.jpg"
-        alt="Ali Mumtaz portrait"
-        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-      />
-      <div class="portrait-placeholder" style="display:none;">
-        Add <code>portrait.jpg</code> to display portrait
+        <!-- Card 2 -->
+        <article data-category="devops" class="work-item warm-card flex flex-col justify-between p-6">
+          <div>
+            <div class="mb-4 flex items-center justify-between">
+              <span class="rounded-lg bg-amber-500/15 px-2.5 py-1 font-mono-code text-xs text-amber-300">
+                DEVOPS &amp; DOCKER
+              </span>
+              <span class="font-mono-code text-xs text-[#b8a694]">02</span>
+            </div>
+            <h3 class="text-xl font-bold text-[#faf5ef]">Jenkins + SonarQube Nginx Flow</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-[#b8a694]">
+              Automated build pipeline that pulls repository changes, runs static code analysis,
+              and deploys an Nginx Alpine container over SSH.
+            </p>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-2 border-t border-amber-500/15 pt-4 font-mono-code text-xs text-amber-200/80">
+            <span>Jenkins</span>
+            <span>SonarQube</span>
+            <span>Docker</span>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article data-category="design" class="work-item warm-card flex flex-col justify-between p-6">
+          <div>
+            <div class="mb-4 flex items-center justify-between">
+              <span class="rounded-lg bg-amber-500/15 px-2.5 py-1 font-mono-code text-xs text-amber-300">
+                VISUAL DESIGN
+              </span>
+              <span class="font-mono-code text-xs text-[#b8a694]">03</span>
+            </div>
+            <h3 class="text-xl font-bold text-[#faf5ef]">Kinetic Vector Motion Kit</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-[#b8a694]">
+              Lightweight SVG and CSS keyframe emblems designed to add subtle depth and motion
+              without external heavy media dependencies.
+            </p>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-2 border-t border-amber-500/15 pt-4 font-mono-code text-xs text-amber-200/80">
+            <span>SVG</span>
+            <span>Keyframes</span>
+            <span>Responsive</span>
+          </div>
+        </article>
       </div>
-    </div>
 
-    <div class="year-box" aria-label="Year 2025">
-      <span>20</span>
-      <span>25</span>
-    </div>
+      <div class="mt-10 flex items-center justify-between rounded-2xl border border-amber-500/20 bg-[#170c06] px-5 py-4">
+        <span class="text-sm text-[#b8a694]">Want to collaborate on a project or deployment?</span>
+        <button
+          type="button"
+          onclick="navigateTo('contact')"
+          class="rounded-xl bg-amber-500/15 px-4 py-2 text-sm font-semibold text-amber-300 transition hover:bg-amber-500/25"
+        >
+          Go to Contact →
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 3: CONTACT                                           -->
+    <!-- ========================================================= -->
+    <section id="page-contact" class="page-view" aria-labelledby="contact-heading">
+      <div class="mb-8">
+        <span class="font-mono-code text-xs uppercase tracking-widest text-amber-400">Page 03 / Connect</span>
+        <h2 id="contact-heading" class="mt-1 text-3xl font-extrabold tracking-tight text-[#faf5ef] sm:text-4xl">
+          Start a Conversation
+        </h2>
+        <p class="mt-2 max-w-2xl text-sm text-[#b8a694] sm:text-base">
+          Send a quick note below or copy the deployment details directly.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <!-- Contact Form -->
+        <div class="warm-card p-6 sm:p-8 lg:col-span-7">
+          <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <label for="sender-name" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-amber-200/90">
+                  Your Name
+                </label>
+                <input
+                  id="sender-name"
+                  type="text"
+                  required
+                  placeholder="Ali Mumtaz"
+                  class="w-full rounded-xl border border-amber-500/25 bg-[#100804] px-4 py-2.5 text-sm text-[#faf5ef] placeholder-[#7c6a59] focus:border-amber-400 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="sender-email" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-amber-200/90">
+                  Email Address
+                </label>
+                <input
+                  id="sender-email"
+                  type="email"
+                  required
+                  placeholder="ali@example.com"
+                  class="w-full rounded-xl border border-amber-500/25 bg-[#100804] px-4 py-2.5 text-sm text-[#faf5ef] placeholder-[#7c6a59] focus:border-amber-400 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="sender-topic" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-amber-200/90">
+                Topic
+              </label>
+              <select
+                id="sender-topic"
+                class="w-full rounded-xl border border-amber-500/25 bg-[#100804] px-4 py-2.5 text-sm text-[#faf5ef] focus:border-amber-400 focus:outline-none"
+              >
+                <option value="Portfolio & Design">Portfolio &amp; Visual Design</option>
+                <option value="CI/CD & Docker">CI/CD Pipeline &amp; Docker Setup</option>
+                <option value="General Inquiry">General Inquiry</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="sender-message" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-amber-200/90">
+                Message
+              </label>
+              <textarea
+                id="sender-message"
+                rows="4"
+                required
+                placeholder="Tell me about what you are building or deploying..."
+                class="w-full rounded-xl border border-amber-500/25 bg-[#100804] px-4 py-2.5 text-sm text-[#faf5ef] placeholder-[#7c6a59] focus:border-amber-400 focus:outline-none"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <button
+                type="submit"
+                class="rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 px-6 py-3 text-sm font-bold text-[#140a03] shadow-lg shadow-amber-600/25 transition hover:brightness-110"
+              >
+                Send Message
+              </button>
+              <button
+                type="button"
+                onclick="navigateTo('home')"
+                class="text-xs font-medium text-[#b8a694] underline-offset-4 hover:text-amber-300 hover:underline"
+              >
+                Back to Home
+              </button>
+            </div>
+
+            <!-- Inline status banner (no alert/confirm) -->
+            <div
+              id="form-feedback"
+              role="status"
+              aria-live="polite"
+              class="hidden rounded-xl border border-amber-400/40 bg-amber-500/15 px-4 py-3 text-sm text-amber-200"
+            ></div>
+          </form>
+        </div>
+
+        <!-- Direct Info Card -->
+        <div class="warm-card flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+          <div class="space-y-5">
+            <h3 class="text-lg font-bold text-[#faf5ef]">Direct Details</h3>
+            <p class="text-sm leading-relaxed text-[#b8a694]">
+              Designed as a self-contained single-file static bundle ready to serve behind Nginx in
+              Docker or open directly in any modern browser.
+            </p>
+
+            <div class="space-y-3 rounded-2xl border border-amber-500/20 bg-[#110804] p-4 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[#b8a694]">Repository</span>
+                <span class="font-mono-code text-amber-300">AliMumtaz-svg/ali-jenkins</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[#b8a694]">Target Runtime</span>
+                <span class="font-mono-code text-amber-300">nginx:alpine (:80)</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[#b8a694]">Location</span>
+                <span class="font-mono-code text-amber-300">Lahore, PK</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-amber-500/15">
+            <button
+              type="button"
+              onclick="copyRepoHandle()"
+              class="w-full rounded-xl border border-amber-400/35 bg-amber-500/10 px-4 py-2.5 font-mono-code text-xs font-medium text-amber-200 transition hover:bg-amber-500/20"
+            >
+              Copy Repo Handle: AliMumtaz-svg/ali-jenkins
+            </button>
+            <p id="copy-status" class="mt-2 min-h-[1rem] text-center font-mono-code text-[11px] text-amber-400"></p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="relative z-10 border-t border-amber-500/15 bg-[#090502]/80 py-6 text-center text-xs text-[#b8a694]">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6">
+      <span>Ali Mumtaz • 3-Page Portfolio (Home • Work • Contact)</span>
+      <span class="font-mono-code text-amber-400/80">Single-File index.html</span>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Switches active page view among 'home', 'work', and 'contact',
+     * updates navigation pill state, and scrolls smoothly to top.
+     */
+    function navigateTo(pageName) {
+      try {
+        const validPages = ["home", "work", "contact"];
+        const target = validPages.includes(pageName) ? pageName : "home";
+
+        document.querySelectorAll(".page-view").forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        const activeSection = document.getElementById(`page-${target}`);
+        if (activeSection) {
+          activeSection.classList.add("active");
+        }
+
+        document.querySelectorAll(".nav-pill").forEach((btn) => {
+          const isMatch = btn.getAttribute("data-nav") === target;
+          btn.classList.toggle("is-current", isMatch);
+          if (isMatch) {
+            btn.setAttribute("aria-current", "page");
+          } else {
+            btn.removeAttribute("aria-current");
+          }
+        });
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        console.error("Navigation error:", err);
+      }
+    }
+
+    /**
+     * Filters project cards on the Work page by category ('all', 'design', 'devops').
+     */
+    function filterWork(category) {
+      try {
+        document.querySelectorAll(".filter-chip").forEach((chip) => {
+          chip.classList.toggle("is-active", chip.getAttribute("data-filter") === category);
+        });
+
+        document.querySelectorAll(".work-item").forEach((card) => {
+          const cardCat = card.getAttribute("data-category");
+          const shouldShow = category === "all" || cardCat === category;
+          card.style.display = shouldShow ? "flex" : "none";
+        });
+      } catch (err) {
+        console.error("Filter error:", err);
+      }
+    }
+
+    /**
+     * Toggles CSS animation play state on the hero SVG illustration and its floating wrapper.
+     */
+    let motionPaused = false;
+    function toggleIllustrationMotion() {
+      try {
+        motionPaused = !motionPaused;
+        const playState = motionPaused ? "paused" : "running";
+        const animatedTargets = document.querySelectorAll(
+          ".anim-float, .anim-orbit-cw, .anim-orbit-ccw, .anim-pulse-core, .anim-dash, .anim-blink"
+        );
+        animatedTargets.forEach((el) => {
+          el.style.animationPlayState = playState;
+        });
+
+        const btn = document.getElementById("toggle-motion-btn");
+        if (btn) {
+          btn.textContent = motionPaused ? "Resume Motion" : "Pause Motion";
+        }
+      } catch (err) {
+        console.error("Motion toggle error:", err);
+      }
+    }
+
+    /**
+     * Handles Contact form submission with an inline confirmation message.
+     */
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      try {
+        const nameInput = document.getElementById("sender-name");
+        const topicInput = document.getElementById("sender-topic");
+        const feedback = document.getElementById("form-feedback");
+
+        const nameVal = nameInput ? nameInput.value.trim() : "Friend";
+        const topicVal = topicInput ? topicInput.value : "Inquiry";
+
+        if (feedback) {
+          feedback.textContent = `Thanks, ${nameVal}! Your "${topicVal}" note has been recorded locally in this preview.`;
+          feedback.classList.remove("hidden");
+        }
+
+        event.target.reset();
+      } catch (err) {
+        console.error("Form submission error:", err);
+      }
+    }
+
+    /**
+     * Copies the repository handle using execCommand for iframe compatibility.
+     */
+    function copyRepoHandle() {
+      try {
+        const textToCopy = "AliMumtaz-svg/ali-jenkins";
+        const tempInput = document.createElement("textarea");
+        tempInput.value = textToCopy;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.position = "absolute";
+        tempInput.style.left = "-9999px";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+
+        const statusEl = document.getElementById("copy-status");
+        if (statusEl) {
+          statusEl.textContent = "Copied to clipboard!";
+          setTimeout(() => {
+            statusEl.textContent = "";
+          }, 2500);
+        }
+      } catch (err) {
+        console.error("Copy error:", err);
+      }
+    }
+  </script>
 </body>
 </html>
