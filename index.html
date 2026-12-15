@@ -2,17 +2,93 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Meri Pehli Website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A modern CI/CD pipeline website demonstrating AWS, Jenkins, SonarQube, Docker and deployment.">
+  <title>CloudFlow | CI/CD Pipeline</title>
+  <style>
+    :root{--bg:#08111f;--panel:#101d30;--panel2:#13243a;--text:#edf4ff;--muted:#9fb0c7;--blue:#54a8ff;--cyan:#55e0d0;--line:#263b56;--green:#52d6a0}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#17365a 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}.container{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:5;background:#08111fe8;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:1.25rem;font-weight:800;letter-spacing:.3px}.brand span{color:var(--cyan)}.navlinks{display:flex;gap:25px;color:var(--muted);font-size:.92rem}.navlinks a:hover{color:var(--cyan)}
+    .hero{padding:88px 0 65px;display:grid;grid-template-columns:1.15fr .85fr;gap:45px;align-items:center}.eyebrow{display:inline-flex;gap:9px;align-items:center;padding:7px 12px;border:1px solid #28536b;border-radius:30px;color:var(--cyan);font-size:.8rem;background:#10283a}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}h1{font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.08;margin:22px 0 18px;letter-spacing:-2px}h1 span{background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{color:var(--muted);font-size:1.08rem;max-width:620px}.actions{display:flex;gap:13px;margin-top:28px;flex-wrap:wrap}.btn{padding:12px 19px;border-radius:9px;font-weight:700;border:1px solid var(--line);display:inline-block}.primary{background:linear-gradient(90deg,#2685ed,#27b9c2);border:0;color:#061321}.secondary:hover{border-color:var(--cyan)}
+    .terminal{background:#07101c;border:1px solid #29435f;border-radius:16px;box-shadow:0 25px 70px #0007;overflow:hidden;transform:rotate(1deg)}.termbar{padding:13px 16px;border-bottom:1px solid #1d3048;display:flex;gap:7px}.termbar i{width:9px;height:9px;border-radius:50%;background:#f17b72}.termbar i:nth-child(2){background:#edc15c}.termbar i:nth-child(3){background:#54d6a0}.terminal pre{margin:0;padding:22px;color:#b9d0e8;font: .88rem/2 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap}.green{color:#64e3ae}.blue{color:#67baff}
+    section{padding:64px 0}.section-head{text-align:center;margin-bottom:34px}.section-head h2{font-size:2rem;margin:0 0 8px}.section-head p{color:var(--muted);margin:0}.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;align-items:stretch}.stage{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:13px;padding:19px 15px;position:relative;min-height:180px}.stage:not(:last-child):after{content:"→";position:absolute;right:-16px;top:42%;color:var(--cyan);font-size:1.2rem;z-index:2}.stage .num{font-size:.75rem;color:var(--cyan);font-weight:800;letter-spacing:1px}.stage .symbol{font-size:1.65rem;margin:13px 0 5px}.stage h3{margin:0 0 7px;font-size:1.03rem}.stage p{font-size:.84rem;color:var(--muted);margin:0}
+    .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tool{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:13px}.tool h3{margin:0 0 7px}.tool p{margin:0;color:var(--muted);font-size:.92rem}.tag{display:inline-block;margin-top:15px;color:var(--cyan);font-size:.75rem;background:#10313a;padding:4px 9px;border-radius:20px}
+    .quality{display:grid;grid-template-columns:1fr 1fr;gap:22px}.quality-card{padding:25px;background:var(--panel);border:1px solid var(--line);border-radius:14px}.quality-card h3{margin-top:0}.check{color:var(--green);font-weight:800;margin-right:8px}.quality-card p{color:var(--muted)}
+    .cta{background:linear-gradient(110deg,#12385b,#10434a);border:1px solid #286078;border-radius:18px;padding:35px;text-align:center}.cta h2{margin:0 0 8px}.cta p{color:#c0d2e5;margin:0 0 20px}
+    footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:65px}.pipeline{grid-template-columns:repeat(2,1fr)}.stage:not(:last-child):after{display:none}.tools{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.navlinks{gap:12px;font-size:.8rem}.navlinks a:nth-child(2){display:none}.pipeline,.tools,.quality{grid-template-columns:1fr}.hero{padding:55px 0 35px}h1{letter-spacing:-1px}.terminal{transform:none}.stage{min-height:auto}}
+  </style>
 </head>
-<body style="font-family: Arial; text-align: center; margin-top: 50px;">
+<body>
+<header><div class="container"><nav>
+  <a class="brand" href="#">Cloud<span>Flow</span></a>
+  <div class="navlinks"><a href="#pipeline">Pipeline</a><a href="#tools">Tools</a><a href="#quality">Quality</a><a href="#about">About</a></div>
+</nav></div></header>
+<main>
+  <div class="container hero">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> AUTOMATED CI/CD WORKFLOW</div>
+      <h1>Build. Test.<br><span>Deploy with confidence.</span></h1>
+      <p class="lead">A practical DevOps pipeline that connects AWS, Jenkins, SonarQube and Docker to automate code integration, quality checks, container builds and deployment.</p>
+      <div class="actions"><a class="btn primary" href="#pipeline">Explore the pipeline</a><a class="btn secondary" href="#tools">View technologies</a></div>
+    </div>
+    <div class="terminal" aria-label="Example pipeline terminal output">
+      <div class="termbar"><i></i><i></i><i></i></div>
+      <pre><span class="green">$</span> git push origin main
 
-  <h1>Assalam-o-Alaikum!</h1>
-  <p>Yeh meri pehli HTML website hai.</p>
+<span class="blue">[Jenkins]</span> Checkout source code
+<span class="green">✓</span> Build stage completed
+<span class="green">✓</span> SonarQube quality gate passed
+<span class="green">✓</span> Docker image created
+<span class="green">✓</span> Container deployed
 
-  <button onclick="alert('Shukriya!')">Click Karein</button>
+<span class="green">● Pipeline completed successfully</span>
+  </pre>
+    </div>
+  </div>
 
-  <br><br>
-  <a href="https://www.google.com" target="_blank">Google Kholain</a>
+  <section id="pipeline"><div class="container">
+    <div class="section-head"><h2>How the pipeline works</h2><p>From a code commit to a running application.</p></div>
+    <div class="pipeline">
+      <article class="stage"><div class="num">01 / SOURCE</div><div class="symbol">📦</div><h3>GitHub</h3><p>Developer pushes updated HTML, CSS and application code to the repository.</p></article>
+      <article class="stage"><div class="num">02 / AUTOMATION</div><div class="symbol">⚙️</div><h3>Jenkins</h3><p>Jenkins detects the change and runs the pipeline stages automatically.</p></article>
+      <article class="stage"><div class="num">03 / CODE QUALITY</div><div class="symbol">🔎</div><h3>SonarQube</h3><p>Scans source code for bugs, vulnerabilities and maintainability issues.</p></article>
+      <article class="stage"><div class="num">04 / CONTAINER</div><div class="symbol">🐳</div><h3>Docker</h3><p>Builds the application into a portable Docker image and container.</p></article>
+      <article class="stage"><div class="num">05 / CLOUD</div><div class="symbol">☁️</div><h3>AWS EC2</h3><p>Hosts the application so users can access it through a public endpoint.</p></article>
+    </div>
+  </div></section>
 
+  <section id="tools"><div class="container">
+    <div class="section-head"><h2>Technologies used</h2><p>Each tool has a clear responsibility in the delivery process.</p></div>
+    <div class="tools">
+      <article class="tool"><h3>☁️ AWS EC2</h3><p>Cloud virtual machine used to host Jenkins, supporting services or the deployed application.</p><span class="tag">Cloud infrastructure</span></article>
+      <article class="tool"><h3>⚙️ Jenkins</h3><p>Automates checkout, build, testing, quality analysis and deployment through a Jenkinsfile.</p><span class="tag">CI/CD automation</span></article>
+      <article class="tool"><h3>🔍 SonarQube</h3><p>Analyses source code and reports bugs, vulnerabilities, code smells and quality-gate status.</p><span class="tag">Code quality</span></article>
+      <article class="tool"><h3>🐳 Docker</h3><p>Packages the website and its runtime into a consistent image for deployment.</p><span class="tag">Containerization</span></article>
+      <article class="tool"><h3>🐙 GitHub</h3><p>Stores source code and provides the change history that triggers the CI/CD workflow.</p><span class="tag">Source control</span></article>
+      <article class="tool"><h3>🌐 HTML & CSS</h3><p>Build the responsive frontend displayed to visitors after the deployment succeeds.</p><span class="tag">Frontend</span></article>
+    </div>
+  </div></section>
+
+  <section id="quality"><div class="container">
+    <div class="section-head"><h2>Quality before delivery</h2><p>Automated checks help catch issues before deployment.</p></div>
+    <div class="quality">
+      <article class="quality-card"><h3><span class="check">✓</span> SonarQube analysis</h3><p>Jenkins submits the source code to SonarQube for static analysis. Configure the pipeline to wait for the Quality Gate result before continuing.</p></article>
+      <article class="quality-card"><h3><span class="check">✓</span> Docker deployment</h3><p>After the required checks pass, Jenkins builds the Docker image and runs the container on the target AWS EC2 instance.</p></article>
+    </div>
+  </div></section>
+
+  <section id="about"><div class="container"><div class="cta">
+    <h2>One commit. One automated workflow.</h2>
+    <p>Code is checked, packaged and prepared for deployment through a repeatable CI/CD process.</p>
+    <a class="btn primary" href="#pipeline">See the workflow</a>
+  </div></div></section>
+</main>
+<footer><div class="container footer-inner"><span>© 2026 CloudFlow DevOps Demo</span><span>AWS · Jenkins · SonarQube · Docker</span></div></footer>
 </body>
 </html>
